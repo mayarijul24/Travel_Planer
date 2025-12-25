@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+<title>Admin Login</title>
+ <link rel="stylesheet" href="{{ asset('css/login.css') }}">
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <div class="logo">
+        <a href="{{ url('/home') }}">
+           Go<span class="highlight">Nexa</span>
+         </a>
+      </div>
+      <div class="links">
+       <div class="link"><a href="{{ url('/home') }}">Home</a></div>
+        <div class="link"><a href="{{ url('/service') }}">Alliance</a></div>
+        <div class="link"> <a href="{{ url('/destinations') }}">Destinations</a></div>
+        <div class="link"><a href="{{ url('/tour-booking') }}">Booking</a></div>
+        <div class="link"><a href="{{ url('/sign_in') }}">Sign In</a></div>
+      </div>
+      <i class="fa-solid fa-bars sidebar" onclick="sidebar()"></i>
+    </div>
+    <div class="dropdown">
+      <div class="links">
+        <a href="{{ url('/home') }}">Home</a>
+        <a href="{{ url('/service') }}">Alliance</a>
+        <a href="{{ url('/destinations') }}">Destinations</a>
+        <a href="{{ url('/tour-booking') }}">Booking</a>
+        <a href="{{ url('/sign_in') }}">Sign In</a>
+      </div>
+      <i class="fa-solid fa-xmark cancel" onclick="cancel()"></i>
+    </div>
+  </nav>
+   <section>
+  <div class="signin-container">
+    <div class="signin-card">
+        <h2>Welcome Back</h2>
+        <p>Hello Admin !!</p>
+        
+    @if(session('error'))
+        <p class="error">{{ session('error') }}</p>
+    @endif
+    <form action="{{ route('admin.login.submit') }}" method="POST" class="login-box">
+        @csrf
+
+        <div class="input-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" name="email" placeholder="Email Address" required>
+        </div>
+
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" name="password" placeholder="Password" required>
+        </div>
+
+        <div class="options">
+          <label><input type="checkbox"> Remember me</label>
+          <a href="#">Forgot Password?</a>
+        </div>
+        <button type="submit" class="btn">Login</button>
+        <p class="signup-text">New Admin? <a href="{{ url('/admin/register') }}">Create New Account</a></p>
+    </form>
+
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-section">
+      <h2 class="footer-logo">Go<span class="highlight">Nexa</span></h2>
+      <p>Your trusted travel partner. Explore amazing destinations and book unforgettable trips with us.</p>
+    </div>
+
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="{{ url('/home') }}">Home</a></li>
+        <li><a href="{{ url('/service') }}">Alliance</a></li>
+        <li><a href="{{ url('/destinations') }}">Destinations</a></li>
+        <li><a href="{{ url('/tour-booking') }}">Booking</a></li>
+        <li><a href="{{ url('/sign_in') }}">Sign In</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h3>Contact Info</h3>
+      <ul>
+        <li><i class="fa-solid fa-location-dot"></i> Dhaka, Bangladesh</li>
+        <li><i class="fa-solid fa-phone"></i> +880 1774 260 348</li>
+        <li><i class="fa-solid fa-envelope"></i> support@gonexa.com</li>
+        <li><i class="fa-brands fa-whatsapp"></i> +8801774260348</li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    <p>© 2025 GoNexa. All rights reserved.</p>
+  </div>
+</footer>
+  <script>
+    function sidebar() {
+      const navbar = document.querySelector(".dropdown")
+      navbar.style.transform = "translateY(0px)"
+    }
+    function cancel() {
+      const navbar = document.querySelector(".dropdown")
+      navbar.style.transform = "translateY(-500px)"
+    }
+    
+  </script>
+</body>
+</html>
